@@ -17,6 +17,9 @@ ui <- fluidPage(
   actionButton("microphone_start", "microphone_start", icon = icon("play")),
   actionButton("microphone_stop", "microphone_stop", icon = icon("stop")),
   tags$br(),
+  tags$h4("Recording"),
+  verbatimTextOutput("recording"),
+  uiOutput("recording_player"),
   verbatimTextOutput("input_data")
 )
 
@@ -56,6 +59,18 @@ server <- function(input, output, session) {
 
   observeEvent(input$microphone_start, {
     ws_microphone_start("meu_ws")
+  })
+
+  # the recorded audio, available after ws_microphone_stop
+  output$recording <- renderPrint({
+    req(input$meu_ws_microphone)
+    str(input$meu_ws_microphone)
+  })
+
+  output$recording_player <- renderUI({
+    rec <- req(input$meu_ws_microphone)
+    tags$audio(controls = NA, src = sprintf("data:%s;base64,%s", rec$type,
+               jsonlite::base64_enc(readBin(rec$datapath, "raw", file.size(rec$datapath)))))
   })
 
   output$input_data <- renderPrint({
