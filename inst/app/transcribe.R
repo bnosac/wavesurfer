@@ -16,6 +16,9 @@ path <- tstt_download_model("tiny")
 path <- tstt_download_model("accurate")
 path <- tstt_download_model("cohere_nano")
 
+# accent colour of the app: buttons and the played part of the waveform
+accent <- "#0E7C86"
+
 css <- "
 .rec-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%;
            background: #dc3545; margin-right: .4rem; animation: rec-pulse 1.2s ease-in-out infinite; }
@@ -42,7 +45,7 @@ function copyTranscription(btn) {
 
 ui <- page_sidebar(
   title = tags$span(icon("wave-square"), "Record and transcribe"),
-  theme = bs_theme(version = 5, preset = "shiny", primary = "#00BFC4"),
+  theme = bs_theme(version = 5, preset = "shiny", primary = accent),
   fillable = FALSE,
   tags$head(tags$style(HTML(css)), tags$script(HTML(copy_js))),
   sidebar = sidebar(
@@ -80,7 +83,7 @@ ui <- page_sidebar(
 server <- function(input, output, session) {
 
   output$my_ws <- renderWavesurfer({
-    wavesurfer(waveColor = "#F8766D", progressColor = "#00BFC4") %>%
+    wavesurfer(waveColor = "#F8766D", progressColor = accent) %>%
       ws_microphone(parameters = list(scrollingWaveform = TRUE))
   })
 
