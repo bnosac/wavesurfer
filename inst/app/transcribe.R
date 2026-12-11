@@ -142,4 +142,5 @@ server <- function(input, output, session) {
   })
 }
 
-shinyApp(ui = ui, server = server)
+# open in the system web browser: the RStudio viewer does not ask permission to use the microphone
+shinyApp(ui = ui, server = server, options = list(launch.browser = TRUE))
