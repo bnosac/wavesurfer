@@ -16,7 +16,7 @@ path <- tstt_download_model("tiny")
 path <- tstt_download_model("accurate")
 path <- tstt_download_model("cohere_nano")
 
-# accent colour of the app: buttons and the played part of the waveform
+# accent colour of the app: buttons and the waveform
 accent <- "#0E7C86"
 
 css <- "
@@ -83,7 +83,7 @@ ui <- page_sidebar(
 server <- function(input, output, session) {
 
   output$my_ws <- renderWavesurfer({
-    wavesurfer(waveColor = "#F8766D", progressColor = accent) %>%
+    wavesurfer(waveColor = accent, progressColor = accent) %>%
       ws_microphone(parameters = list(scrollingWaveform = TRUE))
   })
 
