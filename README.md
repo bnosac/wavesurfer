@@ -16,6 +16,14 @@ An interactive audio player, visualizer and recorder for R and Shiny.
 
 ## Apps
 
+### Easily navigate transcriptions
+
+
+
+https://github.com/user-attachments/assets/f924a6e3-420a-46d4-9f9d-e07b135b4a91
+
+
+
 ### Record audio and pass it to R
 
 Record with the microphone in the browser. When you stop, the recording
