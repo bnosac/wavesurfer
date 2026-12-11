@@ -25,6 +25,10 @@ built on [htmlwidgets](https://www.htmlwidgets.org/). It works well with the pip
 
 ## Apps
 
+### Easily navigate transcriptions
+
+https://github.com/user-attachments/assets/f924a6e3-420a-46d4-9f9d-e07b135b4a91
+
 ### Record audio and pass it to R
 
 Record with the microphone in the browser. When you stop, the recording is sent to R as a 16 kHz mono 16-bit PCM WAV file.

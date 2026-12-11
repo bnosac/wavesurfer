@@ -5,3 +5,4 @@
 ^data-raw$
 ^inst/img$
 ^.*\.Rcheck$
+inst/app/test/example-whisper.mp4
