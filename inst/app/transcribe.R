@@ -1,10 +1,12 @@
+## install.packages("bslib")
+## remotes::install_github("bnosac/audio.tstt")
+## remotes::install_github("bnosac/wavesurfer")
 library(shiny)
 library(bslib)
 library(wavesurfer)
 library(audio.tstt)
 
 # Shiny app which records audio with the microphone and transcribes it offline with audio.tstt
-#   remotes::install_github("bnosac/audio.tstt")
 #   shiny::runApp(system.file("app", "transcribe.R", package = "wavesurfer"))
 # The recording is sent from the browser to R as a 16 kHz mono 16-bit PCM WAV file, such that it can be transcribed with tstt
 # Download (only the first time) and load the tstt models when the app starts,
