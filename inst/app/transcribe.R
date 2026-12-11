@@ -20,6 +20,8 @@ path <- tstt_download_model("cohere_nano")
 
 ui <- fluidPage(
   titlePanel("Record and transcribe"),
+  # wrap long lines of the transcription instead of showing a horizontal scrollbar
+  tags$style(HTML("#transcription { white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; overflow-x: hidden; }")),
   fluidRow(
     column(4, selectInput("model", "Model",
                           choices = c("tiny (English, 14 MB)" = "tiny",
