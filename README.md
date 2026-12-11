@@ -3,12 +3,6 @@
 
 # wavesurfer <img src="man/figures/logo.png" align="right" height="139" alt="wavesurfer logo" />
 
-<!-- badges: start -->
-
-[![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-<!-- badges: end -->
-
 An interactive audio player, visualizer and recorder for R and Shiny.
 **wavesurfer** is an R interface to the
 [wavesurfer.js](https://wavesurfer.xyz) JavaScript library
